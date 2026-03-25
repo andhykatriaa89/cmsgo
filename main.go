@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 	"portfolio-backend/handlers"
 	"portfolio-backend/store"
 )
@@ -37,11 +38,15 @@ func main() {
 	http.HandleFunc("/admin/projects/add", handlers.AddProject)
 	http.HandleFunc("/admin/projects/delete", handlers.DeleteProject)
 
-	port := ":8080"
-	log.Printf("Starting backend server on port %s...\n", port)
-	log.Printf("CMS Dashboard available at http://localhost%s/admin\n", port)
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
 
-	if err := http.ListenAndServe(port, nil); err != nil {
+	log.Printf("Starting backend server on port %s...\n", port)
+	log.Printf("CMS Dashboard available at http://localhost:%s/admin\n", port)
+
+	if err := http.ListenAndServe(":"+port, nil); err != nil {
 		log.Fatalf("Server error: %s", err)
 	}
 }
