@@ -8,15 +8,15 @@ import (
 
 func GetProfile(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(store.CurrentProfile)
+	json.NewEncoder(w).Encode(store.GetProfile())
 }
 
 func GetProjects(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(store.Projects)
+	json.NewEncoder(w).Encode(store.GetProjects())
 }
 
 func GetSkills(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(store.Skills)
+	json.NewEncoder(w).Encode(store.GetSkills())
 }

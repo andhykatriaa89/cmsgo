@@ -1,6 +1,9 @@
 package models
 
+import "github.com/lib/pq"
+
 type Profile struct {
+	ID       uint   `json:"-" gorm:"primaryKey"` // Optional: hide ID from profile endpoint
 	Name     string `json:"name"`
 	Title    string `json:"title"`
 	Bio      string `json:"bio"`
@@ -9,14 +12,15 @@ type Profile struct {
 }
 
 type Project struct {
-	ID          int      `json:"id"`
-	Title       string   `json:"title"`
-	Description string   `json:"description"`
-	TechStack   []string `json:"tech_stack"`
-	Link        string   `json:"link"`
+	ID          uint           `json:"id" gorm:"primaryKey"`
+	Title       string         `json:"title"`
+	Description string         `json:"description"`
+	TechStack   pq.StringArray `json:"tech_stack" gorm:"type:text[]"`
+	Link        string         `json:"link"`
 }
 
 type Skill struct {
-	Category string   `json:"category"`
-	Items    []string `json:"items"`
+	ID       uint           `json:"id" gorm:"primaryKey"`
+	Category string         `json:"category"`
+	Items    pq.StringArray `json:"items" gorm:"type:text[]"`
 }

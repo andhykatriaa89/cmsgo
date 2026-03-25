@@ -18,8 +18,8 @@ type AdminData struct {
 
 func AdminDashboard(w http.ResponseWriter, r *http.Request) {
 	data := AdminData{
-		Profile:  store.CurrentProfile,
-		Projects: store.Projects,
+		Profile:  store.GetProfile(),
+		Projects: store.GetProjects(),
 	}
 	tmpl.Execute(w, data)
 }
@@ -32,11 +32,14 @@ func UpdateProfile(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		store.CurrentProfile.Name = r.FormValue("name")
-		store.CurrentProfile.Title = r.FormValue("title")
-		store.CurrentProfile.Bio = r.FormValue("bio")
-		store.CurrentProfile.Email = r.FormValue("email")
-		store.CurrentProfile.Location = r.FormValue("location")
+		profile := store.GetProfile()
+		profile.Name = r.FormValue("name")
+		profile.Title = r.FormValue("title")
+		profile.Bio = r.FormValue("bio")
+		profile.Email = r.FormValue("email")
+		profile.Location = r.FormValue("location")
+		
+		store.UpdateProfile(profile)
 
 		http.Redirect(w, r, "/admin", http.StatusSeeOther)
 		return
@@ -59,14 +62,13 @@ func AddProject(w http.ResponseWriter, r *http.Request) {
 		}
 
 		newProject := models.Project{
-			ID:          store.NextProjectID(),
 			Title:       r.FormValue("title"),
 			Description: r.FormValue("description"),
 			TechStack:   techStack,
 			Link:        r.FormValue("link"),
 		}
 
-		store.Projects = append(store.Projects, newProject)
+		store.AddProject(newProject)
 		http.Redirect(w, r, "/admin", http.StatusSeeOther)
 		return
 	}
@@ -82,12 +84,7 @@ func DeleteProject(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		for i, p := range store.Projects {
-			if p.ID == id {
-				store.Projects = append(store.Projects[:i], store.Projects[i+1:]...)
-				break
-			}
-		}
+		store.DeleteProject(uint(id))
 
 		http.Redirect(w, r, "/admin", http.StatusSeeOther)
 		return

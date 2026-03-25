@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 	"portfolio-backend/handlers"
+	"portfolio-backend/store"
 )
 
 // corsMiddleware handles CORS headers
@@ -23,6 +24,8 @@ func corsMiddleware(next http.HandlerFunc) http.HandlerFunc {
 }
 
 func main() {
+	store.InitDB()
+
 	// API Endpoints for Frontend Data Fetching
 	http.HandleFunc("/api/profile", corsMiddleware(handlers.GetProfile))
 	http.HandleFunc("/api/projects", corsMiddleware(handlers.GetProjects))
